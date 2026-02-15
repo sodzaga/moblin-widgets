@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    padding: 0;
+    /* Transparent background for overlay use */
+    background-color: transparent;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow: hidden;
+    /* Allow touches to pass through if needed, though browser sources usually block input */
+    pointer-events: none;
+}
+
+/* Arrange boxes horizontally or vertically depending on preference. 
+   Assuming a top-bar style for mobile overlay. */
+.hud-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: auto;
+    /* Allow interaction with boxes if any */
+}
+
+.hud-box {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+
+    /* Rainbow Glow Border Bottom */
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(to right, #ef4444, #a855f7, #3b82f6) 1;
+    /* Since border-image overrides border-radius, let's use a pseudo-element for the rainbow line if we want rounded corners. 
+       Actually, let's stick to a simple bottom border color or shadow for now to keep rounded corners.
+    */
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Rainbow Bottom Line via Pseudo-element to keep rounded corners */
+.hud-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to right,
+            #ef4444, #ec4899, #a855f7, #6366f1, #3b82f6, #06b6d4, #10b981, #facc15, #ef4444);
+    background-size: 200% 100%;
+    animation: rainbowMove 4s linear infinite;
+}
+
+.hud-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+/* Speed Specifics */
+.speed-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.speed-unit {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Clock Specifics */
+.clock-display {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.clock-sub {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: 700;
+    color: #a5f3fc;
+    /* Cyan tint */
+}
+
+/* Battery Specifics */
+.battery-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+#battery-icon {
+    font-size: 1.2rem;
+}
+
+.charging-status {
+    font-size: 0.6rem;
+    margin-top: 5px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+/* Keyframes */
+@keyframes rainbowMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+/* Mobile Responsiveness: If screen is small, maybe stack them or shrink text */
+@media (max-width: 400px) {
+    .hud-container {
+        flex-direction: column;
+        /* Stack top-left if very narrow */
+        width: 100px;
+    }
+
+    .speed-value {
+        font-size: 2rem;
+    }
+
+    .clock-display {
+        font-size: 1.5rem;
+    }
+}

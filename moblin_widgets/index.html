@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimal-ui">
+    <title>Moblin HUD</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="hud-container">
+
+        <!-- Speedometer Section -->
+        <div class="hud-box speed-box">
+            <span class="hud-label">SPEED</span>
+            <div class="speed-value" id="speed-display">0</div>
+            <div class="speed-unit">km/h</div>
+        </div>
+
+        <!-- Clock Section (24h & 12h) -->
+        <div class="hud-box clock-box">
+            <span class="hud-label">TIME</span>
+            <div class="clock-display" id="time-24">12:00</div>
+            <div class="clock-sub" id="time-12">12:00 PM</div>
+        </div>
+
+        <!-- Battery Section -->
+        <div class="hud-box battery-box">
+            <span class="hud-label">POWER</span>
+            <div class="battery-display">
+                <i id="battery-icon" class="fa-solid fa-battery-full"></i>
+                <span id="battery-level">--%</span>
+            </div>
+            <div class="charging-status" id="charging-status">DISCHARGING</div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
