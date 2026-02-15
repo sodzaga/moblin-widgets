@@ -1,0 +1,182 @@
+body {
+    margin: 0;
+    padding: 0;
+    /* Dark background with subtle animated blobs to show off the frosted glass */
+    background-color: #0b0b0b;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.15) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 25%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    /* Idle Animation + Appear Animation + Move Up */
+    /* Note: Since we are using transform in keyframes, we should adjust the keyframes instead to avoid conflict. */
+    animation: appear 1.2s ease-out forwards, float 6s ease-in-out infinite;
+
+    /* Position adjust */
+    margin-top: -100px;
+
+    /* Start invisible for appear animation */
+    opacity: 0;
+
+    /* Frosted Glass Effect - Heavy Blur */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 4rem 6rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    /* Reflection - 100% Visible Fade */
+    -webkit-box-reflect: below 10px linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent 100%);
+}
+
+.brb-text {
+    font-size: 8rem;
+    text-transform: uppercase;
+    /* Rainbow Loop Colors - Purple/Blue Theme dominant start */
+    background: linear-gradient(to bottom,
+            #a855f7, #8b5cf6, #6366f1, #3b82f6, #0ea5e9, #06b6d4, #14b8a6, #10b981, #84cc16, #eab308, #f97316, #ef4444, #ec4899, #d946ef, #a855f7);
+    background-size: 100% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Animation Speed: 5s */
+    animation: moveVertical 5s linear infinite;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+.bottom-text {
+    font-size: 3rem;
+    text-transform: lowercase;
+    /* Rainbow Colors */
+    background: linear-gradient(to right,
+            #22d3ee, #0ea5e9, #3b82f6, #6366f1, #8b5cf6, #a855f7, #d946ef, #ec4899, #f43f5e, #ef4444, #f97316, #f59e0b, #eab308, #84cc16, #22c55e, #10b981, #14b8a6, #22d3ee);
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Animation Speed: 5s */
+    animation: moveHorizontal 5s linear infinite;
+    margin: 0;
+    font-weight: 800;
+}
+
+/* Loading Bar Container */
+#loading-bar {
+    width: 80%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin-top: 2rem;
+    overflow: hidden;
+    position: relative;
+    /* Appear separately with delay */
+    opacity: 0;
+    animation: slideUp 0.8s ease-out 0.5s forwards;
+}
+
+/* Animated Loading Bar Fill */
+.bar {
+    height: 100%;
+    width: 30%;
+    /* Start shorter */
+    background: linear-gradient(to right, #a855f7, #3b82f6, #06b6d4);
+    border-radius: 5px;
+    position: absolute;
+    left: -50%;
+    animation: loading 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+
+/* Keyframes */
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+        /* Will be taken over by float animation */
+        filter: blur(0px);
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes moveVertical {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 0% 400%;
+    }
+}
+
+@keyframes moveHorizontal {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes loading {
+    0% {
+        left: -30%;
+    }
+
+    50% {
+        left: 50%;
+        width: 50%;
+    }
+
+    100% {
+        left: 100%;
+        width: 30%;
+    }
+}
